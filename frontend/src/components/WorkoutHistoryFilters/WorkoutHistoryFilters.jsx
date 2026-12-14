@@ -9,6 +9,7 @@ const MAXIMUM_EXERCISE_NAME_LENGTH = 80;
 // Apply uses the secondary style so Log workout stays the page's only primary action.
 export default function WorkoutHistoryFilters({
   appliedFilters,
+  exerciseNameSuggestions,
   onApply,
   onClear,
 }) {
@@ -19,6 +20,7 @@ export default function WorkoutHistoryFilters({
   const toInputId = useId();
   const exerciseInputId = useId();
   const headingId = useId();
+  const suggestionsListId = useId();
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -78,9 +80,18 @@ export default function WorkoutHistoryFilters({
           type="search"
           maxLength={MAXIMUM_EXERCISE_NAME_LENGTH}
           placeholder="Any exercise"
+          list={suggestionsListId}
           value={exerciseName}
           onChange={(event) => setExerciseName(event.target.value)}
         />
+        <datalist id={suggestionsListId}>
+          {exerciseNameSuggestions.map((exerciseNameSuggestion) => (
+            <option
+              key={exerciseNameSuggestion}
+              value={exerciseNameSuggestion}
+            />
+          ))}
+        </datalist>
       </div>
       <div className="workout-history-filters-actions">
         <button className="button" type="submit">
@@ -100,6 +111,7 @@ WorkoutHistoryFilters.propTypes = {
     to: PropTypes.string.isRequired,
     exercise: PropTypes.string.isRequired,
   }).isRequired,
+  exerciseNameSuggestions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onApply: PropTypes.func.isRequired,
   onClear: PropTypes.func.isRequired,
 };

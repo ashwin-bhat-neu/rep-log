@@ -81,7 +81,7 @@ Arjun wants to know whether his squat is improving. On **Workouts** he types "sq
 
 - Workouts are sorted by date, newest first, 20 per page with **Previous** and **Next**.
 - **From** and **To** are optional and inclusive. Either one can be used on its own.
-- The exercise filter matches any part of an exercise name, ignoring case. When it is active, each card shows only the matching exercises and how many of the workout's exercises are hidden.
+- The exercise filter ignores case and plural endings, and every word has to appear in the same exercise name, in any order, so "squats" and "squat barbell" both find "Barbell squat". As the user types, it suggests the exercise names from their own workouts. When it is active, each card shows only the matching exercises and how many of the workout's exercises are hidden.
 - Filtering happens on the server with `?from=`, `?to=`, `?exercise=`, and `?page=`. **Clear** resets all filters.
 
 #### 3. See a training breakdown by muscle group
@@ -223,14 +223,15 @@ Login sessions for `express-session`, stored in MongoDB so they survive across V
 
 All routes require a logged-in user and only touch that user's workouts.
 
-| Method   | Route                     | Purpose                                                              |
-| -------- | ------------------------- | -------------------------------------------------------------------- |
-| `GET`    | `/api/workouts`           | List workouts newest first; `?from=`, `?to=`, `?exercise=`, `?page=` |
-| `GET`    | `/api/workouts/:id`       | Get one workout for the edit form                                    |
-| `POST`   | `/api/workouts`           | Create a workout                                                     |
-| `PUT`    | `/api/workouts/:id`       | Replace a workout with the edited version                            |
-| `DELETE` | `/api/workouts/:id`       | Delete a workout                                                     |
-| `GET`    | `/api/training-breakdown` | Exercises and sets per muscle group between `?from=` and `?to=`      |
+| Method   | Route                          | Purpose                                                              |
+| -------- | ------------------------------ | -------------------------------------------------------------------- |
+| `GET`    | `/api/workouts`                | List workouts newest first; `?from=`, `?to=`, `?exercise=`, `?page=` |
+| `GET`    | `/api/workouts/exercise-names` | The user's distinct exercise names, for filter suggestions           |
+| `GET`    | `/api/workouts/:id`            | Get one workout for the edit form                                    |
+| `POST`   | `/api/workouts`                | Create a workout                                                     |
+| `PUT`    | `/api/workouts/:id`            | Replace a workout with the edited version                            |
+| `DELETE` | `/api/workouts/:id`            | Delete a workout                                                     |
+| `GET`    | `/api/training-breakdown`      | Exercises and sets per muscle group between `?from=` and `?to=`      |
 
 ### Exercise library API
 

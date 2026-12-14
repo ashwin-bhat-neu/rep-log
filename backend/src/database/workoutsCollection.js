@@ -53,6 +53,24 @@ export async function listWorkouts(userId, filters) {
   };
 }
 
+// Distinct names, case-insensitively, so "Squat" and "squat" are suggested once.
+export async function listExerciseNames(userId) {
+  const workouts = await getWorkoutsCollection();
+  const exerciseNames = await workouts.distinct("exercises.exerciseName", {
+    userId,
+  });
+  const namesByLowercase = new Map();
+  for (const exerciseName of exerciseNames) {
+    const lowercaseName = exerciseName.trim().toLowerCase();
+    if (!namesByLowercase.has(lowercaseName)) {
+      namesByLowercase.set(lowercaseName, exerciseName.trim());
+    }
+  }
+  return [...namesByLowercase.values()].sort((first, second) =>
+    first.localeCompare(second),
+  );
+}
+
 export async function findWorkout(userId, workoutId) {
   const workouts = await getWorkoutsCollection();
   return workouts.findOne({ _id: workoutId, userId });

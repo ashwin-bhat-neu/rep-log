@@ -1,6 +1,10 @@
 import { useCallback, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { deleteWorkout, fetchWorkouts } from "../../api/workoutsApi.js";
+import {
+  deleteWorkout,
+  fetchExerciseNames,
+  fetchWorkouts,
+} from "../../api/workoutsApi.js";
 import ConfirmationDialog from "../../components/ConfirmationDialog/ConfirmationDialog.jsx";
 import PaginationControls from "../../components/PaginationControls/PaginationControls.jsx";
 import WorkoutCard from "../../components/WorkoutCard/WorkoutCard.jsx";
@@ -48,6 +52,8 @@ export default function WorkoutHistoryPage() {
     [from, to, exercise, page, reloadCount],
   );
   const { data, error, isLoading } = useApiRequest(loadWorkouts);
+  // Suggestions are a convenience, so a failed request just leaves the list empty.
+  const { data: exerciseNameSuggestions } = useApiRequest(fetchExerciseNames);
 
   function updateSearchParameters(filters, nextPage) {
     const entries = Object.entries({ ...filters, page: String(nextPage) });
@@ -112,6 +118,7 @@ export default function WorkoutHistoryPage() {
         <WorkoutHistoryFilters
           key={`${from}|${to}|${exercise}`}
           appliedFilters={appliedFilters}
+          exerciseNameSuggestions={exerciseNameSuggestions ?? []}
           onApply={applyFilters}
           onClear={() => applyFilters({})}
         />
@@ -148,7 +155,10 @@ export default function WorkoutHistoryPage() {
       {hasNoMatches && (
         <div className="workout-history-page-empty">
           <h2>No workouts match these filters</h2>
-          <p>Try a wider date range or a shorter part of the exercise name.</p>
+          <p>
+            Try a wider date range, or pick an exercise from the suggestions as
+            you type.
+          </p>
           <button
             className="button"
             type="button"

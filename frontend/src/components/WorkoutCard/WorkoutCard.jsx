@@ -2,6 +2,10 @@ import PropTypes from "prop-types";
 import { Link } from "react-router";
 import { formatCalendarDate } from "../../utilities/calendarDates.js";
 import { countSets, summarizeSets } from "../../utilities/summarizeSets.js";
+import {
+  matchesExerciseSearchTerms,
+  toExerciseSearchTerms,
+} from "../../utilities/toExerciseSearchTerms.js";
 import MuscleGroupTag from "../MuscleGroupTag/MuscleGroupTag.jsx";
 import "../../styles/controls.css";
 import "./WorkoutCard.css";
@@ -17,12 +21,13 @@ export default function WorkoutCard({
   onDeleteRequest,
 }) {
   const setCount = countSets(workout);
-  const normalizedFragment = exerciseNameFragment.toLowerCase();
-  const visibleExercises = normalizedFragment
-    ? workout.exercises.filter((exercise) =>
-        exercise.exerciseName.toLowerCase().includes(normalizedFragment),
-      )
-    : workout.exercises;
+  const searchTerms = toExerciseSearchTerms(exerciseNameFragment);
+  const visibleExercises =
+    searchTerms.length > 0
+      ? workout.exercises.filter((exercise) =>
+          matchesExerciseSearchTerms(exercise.exerciseName, searchTerms),
+        )
+      : workout.exercises;
   const summary =
     visibleExercises.length < workout.exercises.length
       ? `${visibleExercises.length} of ${pluralize(workout.exercises.length, "exercise")} shown`

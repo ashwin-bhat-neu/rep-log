@@ -1,3 +1,4 @@
+import { toExerciseSearchTerms } from "../domain/toExerciseSearchTerms.js";
 import { escapeRegularExpression } from "../utilities/escapeRegularExpression.js";
 
 // Dates are YYYY-MM-DD strings, so string comparison orders them correctly.
@@ -16,9 +17,16 @@ export function buildWorkoutFilterQuery(
     }
   }
   if (exerciseNameFragment) {
-    query["exercises.exerciseName"] = {
-      $regex: escapeRegularExpression(exerciseNameFragment),
-      $options: "i",
+    // Every search term has to appear in the same exercise, not spread across several.
+    query.exercises = {
+      $elemMatch: {
+        $and: toExerciseSearchTerms(exerciseNameFragment).map((searchTerm) => ({
+          exerciseName: {
+            $regex: escapeRegularExpression(searchTerm),
+            $options: "i",
+          },
+        })),
+      },
     };
   }
   return query;

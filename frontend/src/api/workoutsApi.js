@@ -15,6 +15,14 @@ export function fetchWorkouts(filters, signal) {
   return requestJson(`${WORKOUTS_PATH}${queryString}`, { signal });
 }
 
+export async function fetchExerciseNames(signal) {
+  const { exerciseNames } = await requestJson(
+    `${WORKOUTS_PATH}/exercise-names`,
+    { signal },
+  );
+  return exerciseNames;
+}
+
 export async function fetchWorkout(workoutId, signal) {
   const { workout } = await requestJson(workoutPath(workoutId), { signal });
   return workout;

@@ -4,6 +4,7 @@ import {
   createWorkout,
   deleteWorkout,
   findWorkout,
+  listExerciseNames,
   listWorkouts,
   replaceWorkout,
   toWorkoutResponse,
@@ -38,6 +39,12 @@ router.get("/", async (request, response) => {
     pageCount,
     totalWorkoutCount,
   });
+});
+
+// Declared before /:workoutId so "exercise-names" isn't read as a workout ID.
+router.get("/exercise-names", async (request, response) => {
+  const exerciseNames = await listExerciseNames(currentUserId(request));
+  response.json({ exerciseNames });
 });
 
 router.get("/:workoutId", async (request, response) => {
