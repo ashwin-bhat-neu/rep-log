@@ -50,8 +50,9 @@ select.field-input {
   height: 42px;
 }
 
+/* Solid primary color, so the focus ring has at least 3:1 contrast, matching the login fields. */
 .field-input:focus-visible {
-  outline: 3px solid rgb(47 111 222 / 35%);
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
