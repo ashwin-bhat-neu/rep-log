@@ -101,7 +101,7 @@ export async function deleteWorkout(userId, workoutId) {
   return deletedCount === 1;
 }
 
-// Only the exercises are needed to total sets per muscle group.
+// Only the exercises are needed to total sets per muscle group and per exercise.
 export async function listWorkoutsInRange(userId, { fromDate, toDate }) {
   const workouts = await getWorkoutsCollection();
   return workouts

@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { fetchTrainingBreakdown } from "../../api/trainingBreakdownApi.js";
+import ExerciseBreakdownTable from "../../components/ExerciseBreakdownTable/ExerciseBreakdownTable.jsx";
 import MuscleGroupBreakdownTable from "../../components/MuscleGroupBreakdownTable/MuscleGroupBreakdownTable.jsx";
 import MuscleGroupSetsChart from "../../components/MuscleGroupSetsChart/MuscleGroupSetsChart.jsx";
 import PeriodToggle from "../../components/PeriodToggle/PeriodToggle.jsx";
@@ -134,6 +135,9 @@ export default function TrainingBreakdownPage() {
             <MuscleGroupBreakdownTable muscleGroups={sortedMuscleGroups} />
           </section>
         </div>
+        <section className="training-breakdown-page-panel training-breakdown-page-exercises">
+          <ExerciseBreakdownTable exercises={breakdown.exercises} />
+        </section>
       </div>
     );
   }

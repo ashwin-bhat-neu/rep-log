@@ -94,6 +94,7 @@ At the end of the month Maya opens **Breakdown** and picks **Month**. The page s
 - Every muscle group in the fixed list appears, including groups with zero sets, so missing groups are visible rather than absent.
 - **Most trained** and **Least trained** compare groups with at least one set. Groups with zero sets are listed separately as **Not trained**.
 - The chart shows sets per group, shaded by each group's share of the most trained group's sets (two thirds or more, one to two thirds, under a third), with untrained groups marked by an amber band. A table next to it lists exercises and sets per group, with the same band on untrained rows, so the same numbers are readable without the chart.
+- Below the chart, a **By exercise** table lists each exercise done in the period with its muscle group, the number of workouts that included it, and its sets, most sets first.
 
 ### Exercise library and custom templates (Mohammed)
 
@@ -223,15 +224,15 @@ Login sessions for `express-session`, stored in MongoDB so they survive across V
 
 All routes require a logged-in user and only touch that user's workouts.
 
-| Method   | Route                          | Purpose                                                              |
-| -------- | ------------------------------ | -------------------------------------------------------------------- |
-| `GET`    | `/api/workouts`                | List workouts newest first; `?from=`, `?to=`, `?exercise=`, `?page=` |
-| `GET`    | `/api/workouts/exercise-names` | The user's distinct exercise names, for filter suggestions           |
-| `GET`    | `/api/workouts/:id`            | Get one workout for the edit form                                    |
-| `POST`   | `/api/workouts`                | Create a workout                                                     |
-| `PUT`    | `/api/workouts/:id`            | Replace a workout with the edited version                            |
-| `DELETE` | `/api/workouts/:id`            | Delete a workout                                                     |
-| `GET`    | `/api/training-breakdown`      | Exercises and sets per muscle group between `?from=` and `?to=`      |
+| Method   | Route                          | Purpose                                                                                              |
+| -------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/workouts`                | List workouts newest first; `?from=`, `?to=`, `?exercise=`, `?page=`                                 |
+| `GET`    | `/api/workouts/exercise-names` | The user's distinct exercise names, for filter suggestions                                           |
+| `GET`    | `/api/workouts/:id`            | Get one workout for the edit form                                                                    |
+| `POST`   | `/api/workouts`                | Create a workout                                                                                     |
+| `PUT`    | `/api/workouts/:id`            | Replace a workout with the edited version                                                            |
+| `DELETE` | `/api/workouts/:id`            | Delete a workout                                                                                     |
+| `GET`    | `/api/training-breakdown`      | Exercises and sets per muscle group, and workouts and sets per exercise, between `?from=` and `?to=` |
 
 ### Exercise library API
 

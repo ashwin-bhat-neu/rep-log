@@ -6,9 +6,41 @@ function muscleGroupsWithSetCount(muscleGroupTotals, setCount) {
     .map((totals) => totals.muscleGroup);
 }
 
+// Exercises are grouped by name ignoring case and spacing, keeping the first spelling and muscle group seen.
+function computeExerciseTotals(workouts) {
+  const totalsByExerciseName = new Map();
+  for (const workout of workouts) {
+    const exerciseNamesInWorkout = new Set();
+    for (const exercise of workout.exercises) {
+      const exerciseName = exercise.exerciseName.trim();
+      const groupingKey = exerciseName.toLowerCase();
+      if (!totalsByExerciseName.has(groupingKey)) {
+        totalsByExerciseName.set(groupingKey, {
+          exerciseName,
+          muscleGroup: exercise.targetMuscleGroup,
+          workoutCount: 0,
+          setCount: 0,
+        });
+      }
+      const totals = totalsByExerciseName.get(groupingKey);
+      totals.setCount += exercise.sets.length;
+      // An exercise logged twice in one session still counts as one workout.
+      if (!exerciseNamesInWorkout.has(groupingKey)) {
+        exerciseNamesInWorkout.add(groupingKey);
+        totals.workoutCount += 1;
+      }
+    }
+  }
+  return [...totalsByExerciseName.values()].sort(
+    (first, second) =>
+      second.setCount - first.setCount ||
+      first.exerciseName.localeCompare(second.exerciseName),
+  );
+}
+
 // Every muscle group is listed, including ones with no sets, so gaps are visible rather than missing.
 // Most and least trained only compare groups that were trained; ties list every tied group.
-export function computeMuscleGroupBreakdown(workouts) {
+export function computeTrainingBreakdown(workouts) {
   const totalsByMuscleGroup = new Map(
     MUSCLE_GROUPS.map((muscleGroup) => [
       muscleGroup,
@@ -53,5 +85,6 @@ export function computeMuscleGroupBreakdown(workouts) {
         )
       : [],
     untrainedMuscleGroups: muscleGroupsWithSetCount(muscleGroupTotals, 0),
+    exercises: computeExerciseTotals(workouts),
   };
 }

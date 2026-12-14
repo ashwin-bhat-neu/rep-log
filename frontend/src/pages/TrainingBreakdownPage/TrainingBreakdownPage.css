@@ -40,6 +40,10 @@
   border-radius: var(--radius-card);
 }
 
+.training-breakdown-page-exercises {
+  margin-top: 16px;
+}
+
 .training-breakdown-page-empty {
   display: grid;
   justify-items: center;
@@ -55,7 +59,8 @@
   color: var(--color-ink-muted);
 }
 
-[aria-busy="true"] .training-breakdown-page-panels {
+[aria-busy="true"] .training-breakdown-page-panels,
+[aria-busy="true"] .training-breakdown-page-exercises {
   opacity: 0.6;
 }
 

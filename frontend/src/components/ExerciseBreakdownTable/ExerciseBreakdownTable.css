@@ -1,0 +1,38 @@
+.exercise-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-breakdown-table-caption {
+  text-align: left;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.exercise-breakdown-table thead th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  padding: 0 0 10px;
+}
+
+.exercise-breakdown-table tbody th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.exercise-breakdown-table tbody th,
+.exercise-breakdown-table td {
+  padding: 8px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.exercise-breakdown-table th:nth-child(n + 3),
+.exercise-breakdown-table td:nth-child(n + 3) {
+  text-align: right;
+  width: 96px;
+}

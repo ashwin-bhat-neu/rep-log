@@ -1,5 +1,5 @@
 import express from "express";
-import { computeMuscleGroupBreakdown } from "../domain/computeMuscleGroupBreakdown.js";
+import { computeTrainingBreakdown } from "../domain/computeTrainingBreakdown.js";
 import { parseObjectId } from "../database/parseObjectId.js";
 import { listWorkoutsInRange } from "../database/workoutsCollection.js";
 import { requireAuthentication } from "../middleware/requireAuthentication.js";
@@ -22,7 +22,7 @@ router.get("/", async (request, response) => {
   response.json({
     from: range.fromDate,
     to: range.toDate,
-    ...computeMuscleGroupBreakdown(workouts),
+    ...computeTrainingBreakdown(workouts),
   });
 });
 
