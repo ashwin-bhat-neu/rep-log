@@ -8,7 +8,7 @@ A gym companion for logging workouts, seeing which muscle groups your training c
 
 ![Workout history with each session's exercises, sets, and weights](assets/screenshots/workout-history.png)
 
-![Training breakdown for the last 30 days, with the most, least, and untrained muscle groups and a sets chart](assets/screenshots/training-breakdown.png)
+![Training breakdown for the last 30 days, with the most, least, and untrained muscle groups, a sets chart shaded by training level, and a by-exercise table](assets/screenshots/training-breakdown.png)
 
 ![Exercise library with name, muscle group, equipment, and difficulty filters](assets/screenshots/exercise-library.png)
 
