@@ -2,9 +2,18 @@
    Regular buttons use .button and .button-primary from App.css. */
 
 :root {
-  --color-tag-ink: #3730a3;
-  --color-tag-surface: #eef2ff;
+  /* Tags use darker and lighter tints of --color-primary so they match the app's palette. */
+  --color-tag-ink: #1e4fa8;
+  --color-tag-surface: #e8effc;
+  --color-tag-border: #a9c2f0;
   --color-field-surface: #f8fafc;
+}
+
+/* Buttons and links show a clear outline when reached with the keyboard. */
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* Links styled as buttons, such as "New template" and "Edit", shouldn't be underlined. */

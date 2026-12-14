@@ -89,7 +89,7 @@ export default function CustomTemplatesPage() {
             <Link to="/exercises">exercise library</Link> and save it as a
             template.
           </p>
-          <Link className="button button-primary" to="/templates/new">
+          <Link className="button" to="/templates/new">
             Create your first template
           </Link>
         </div>
