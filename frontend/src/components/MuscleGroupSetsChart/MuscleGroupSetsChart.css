@@ -3,3 +3,33 @@
   width: 100%;
   margin-top: 16px;
 }
+
+.muscle-group-sets-chart-key {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.muscle-group-sets-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.muscle-group-sets-chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muscle-group-sets-chart-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgb(0 0 0 / 10%);
+}

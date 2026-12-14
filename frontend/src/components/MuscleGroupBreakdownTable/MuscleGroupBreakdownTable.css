@@ -35,3 +35,9 @@
 .muscle-group-breakdown-table td {
   text-align: right;
 }
+
+/* Same band as the chart's untrained rows. */
+.muscle-group-breakdown-table-untrained {
+  background: #fef3c7;
+  color: #92400e;
+}

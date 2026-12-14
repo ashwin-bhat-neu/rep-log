@@ -93,7 +93,7 @@ At the end of the month Maya opens **Breakdown** and picks **Month**. The page s
 - **Week** covers the last 7 days including today. **Month** covers the last 30 days including today.
 - Every muscle group in the fixed list appears, including groups with zero sets, so missing groups are visible rather than absent.
 - **Most trained** and **Least trained** compare groups with at least one set. Groups with zero sets are listed separately as **Not trained**.
-- The chart shows sets per group. A table next to it lists exercises and sets per group, so the same numbers are readable without the chart.
+- The chart shows sets per group, shaded by each group's share of the most trained group's sets (two thirds or more, one to two thirds, under a third), with untrained groups marked by an amber band. A table next to it lists exercises and sets per group, with the same band on untrained rows, so the same numbers are readable without the chart.
 
 ### Exercise library and custom templates (Mohammed)
 

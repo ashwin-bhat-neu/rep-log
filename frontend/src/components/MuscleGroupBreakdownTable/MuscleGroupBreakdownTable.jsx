@@ -17,7 +17,14 @@ export default function MuscleGroupBreakdownTable({ muscleGroups }) {
       </thead>
       <tbody>
         {muscleGroups.map((totals) => (
-          <tr key={totals.muscleGroup}>
+          <tr
+            key={totals.muscleGroup}
+            className={
+              totals.setCount === 0
+                ? "muscle-group-breakdown-table-untrained"
+                : undefined
+            }
+          >
             <th scope="row">{totals.muscleGroup}</th>
             <td>{totals.exerciseCount}</td>
             <td>{totals.setCount}</td>
