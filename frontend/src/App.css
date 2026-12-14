@@ -14,7 +14,9 @@
   --color-navigation: #1e293b;
   --color-accent: #f59e0b;
   --color-primary: #2f6fde;
-  --color-danger: #dc2626;
+  --color-link: #1f56b8;
+  /* Text shades chosen for at least 4.5:1 contrast on their backgrounds (WCAG AA). */
+  --color-danger: #b91c1c;
   --color-danger-surface: #fde8e8;
   --radius-card: 10px;
   --radius-control: 7px;
@@ -48,7 +50,7 @@ h2 {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 .button {
