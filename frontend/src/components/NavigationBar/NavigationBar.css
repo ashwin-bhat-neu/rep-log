@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   padding: 0 48px;
 }
 
@@ -29,6 +30,7 @@
   align-items: center;
   padding-top: 3px;
   border-bottom: 3px solid transparent;
+  white-space: nowrap;
 }
 
 .navigation-bar-link:hover {
@@ -44,6 +46,7 @@
 .navigation-bar-username {
   color: #cbd5e1;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .navigation-bar-log-out {
@@ -55,18 +58,30 @@
   padding: 6px 14px;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .navigation-bar-log-out:hover {
   border-color: #94a3b8;
 }
 
-@media (max-width: 640px) {
+/* On narrow screens the links move to their own row instead of squeezing together. */
+@media (max-width: 860px) {
   .navigation-bar {
-    padding: 0 16px;
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 12px 16px 0;
   }
 
   .navigation-bar-links {
-    gap: 16px;
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .navigation-bar-link {
+    height: 40px;
   }
 }
