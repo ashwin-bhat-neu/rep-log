@@ -103,7 +103,11 @@ export default function WorkoutHistoryPage() {
         <div>
           <h1>Workout history</h1>
           <p className="workout-history-page-intro">
-            Every session you&apos;ve logged, newest first.
+            Every session you&apos;ve logged, newest first.{" "}
+            <Link to="/breakdown">
+              See which muscle groups they worked in your training breakdown
+            </Link>
+            .
           </p>
         </div>
         <Link

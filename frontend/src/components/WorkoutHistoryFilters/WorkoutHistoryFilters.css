@@ -37,3 +37,9 @@
     grid-column: 1 / -1;
   }
 }
+
+@media (max-width: 480px) {
+  .workout-history-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

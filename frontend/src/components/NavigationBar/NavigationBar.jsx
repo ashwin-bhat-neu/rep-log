@@ -18,31 +18,40 @@ export default function NavigationBar() {
     navigate("/login");
   }
 
+  // Page links sit beside the brand where the eye lands first; account controls stay on the right.
   return (
     <header className="navigation-bar">
-      <Link to="/" className="navigation-bar-brand">
-        RepLog
-      </Link>
-      {!isCheckingSession && (
-        <nav className="navigation-bar-links" aria-label="Main">
-          {authenticatedUser && (
-            <>
-              <NavLink to="/workouts" className={navigationLinkClassName}>
-                Workouts
-              </NavLink>
-              <NavLink to="/breakdown" className={navigationLinkClassName}>
-                Breakdown
-              </NavLink>
-            </>
-          )}
-          <NavLink to="/exercises" className={navigationLinkClassName}>
-            Exercises
-          </NavLink>
-          {authenticatedUser ? (
-            <>
+      <div className="navigation-bar-primary">
+        <Link to="/" className="navigation-bar-brand">
+          RepLog
+        </Link>
+        {!isCheckingSession && (
+          <nav className="navigation-bar-links" aria-label="Main">
+            {authenticatedUser && (
+              <>
+                <NavLink to="/workouts" className={navigationLinkClassName}>
+                  Workouts
+                </NavLink>
+                <NavLink to="/breakdown" className={navigationLinkClassName}>
+                  Breakdown
+                </NavLink>
+              </>
+            )}
+            <NavLink to="/exercises" className={navigationLinkClassName}>
+              Exercises
+            </NavLink>
+            {authenticatedUser && (
               <NavLink to="/templates" className={navigationLinkClassName}>
                 Templates
               </NavLink>
+            )}
+          </nav>
+        )}
+      </div>
+      {!isCheckingSession && (
+        <div className="navigation-bar-account">
+          {authenticatedUser ? (
+            <>
               <span className="navigation-bar-username">
                 {authenticatedUser.username}
               </span>
@@ -64,7 +73,7 @@ export default function NavigationBar() {
               </NavLink>
             </>
           )}
-        </nav>
+        </div>
       )}
     </header>
   );
