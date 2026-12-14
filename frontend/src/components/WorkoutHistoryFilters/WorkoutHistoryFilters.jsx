@@ -6,6 +6,7 @@ import "./WorkoutHistoryFilters.css";
 const MAXIMUM_EXERCISE_NAME_LENGTH = 80;
 
 // Edits stay local until Apply, so typing doesn't fetch on every keystroke.
+// Apply uses the secondary style so Log workout stays the page's only primary action.
 export default function WorkoutHistoryFilters({
   appliedFilters,
   onApply,
@@ -17,6 +18,7 @@ export default function WorkoutHistoryFilters({
   const fromInputId = useId();
   const toInputId = useId();
   const exerciseInputId = useId();
+  const headingId = useId();
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -34,9 +36,12 @@ export default function WorkoutHistoryFilters({
     <form
       className="workout-history-filters"
       role="search"
-      aria-label="Filter workouts"
+      aria-labelledby={headingId}
       onSubmit={handleSubmit}
     >
+      <h2 id={headingId} className="workout-history-filters-heading">
+        Filter your history
+      </h2>
       <div>
         <label className="field-label" htmlFor={fromInputId}>
           From
@@ -78,7 +83,7 @@ export default function WorkoutHistoryFilters({
         />
       </div>
       <div className="workout-history-filters-actions">
-        <button className="button button-primary" type="submit">
+        <button className="button" type="submit">
           Apply
         </button>
         <button className="button" type="button" onClick={handleClear}>

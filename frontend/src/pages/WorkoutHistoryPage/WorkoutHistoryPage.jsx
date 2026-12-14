@@ -94,9 +94,17 @@ export default function WorkoutHistoryPage() {
   return (
     <main className="workout-history-page">
       <div className="workout-history-page-heading">
-        <h1>Workout history</h1>
-        <Link className="button button-primary" to="/workouts/new">
-          Log workout
+        <div>
+          <h1>Workout history</h1>
+          <p className="workout-history-page-intro">
+            Every session you&apos;ve logged, newest first.
+          </p>
+        </div>
+        <Link
+          className="button button-primary workout-history-page-log-button"
+          to="/workouts/new"
+        >
+          <span aria-hidden="true">+ </span>Log workout
         </Link>
       </div>
 

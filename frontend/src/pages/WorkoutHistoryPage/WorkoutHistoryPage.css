@@ -13,6 +13,17 @@
   gap: 16px;
 }
 
+.workout-history-page-intro {
+  margin-top: 4px;
+  color: var(--color-ink-muted);
+}
+
+.workout-history-page-log-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .workout-history-page-message {
   color: var(--color-ink-muted);
 }

@@ -9,6 +9,13 @@
   border-radius: var(--radius-card);
 }
 
+.workout-history-filters-heading {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
 .workout-history-filters-actions {
   display: flex;
   gap: 8px;
@@ -17,6 +24,13 @@
 @media (max-width: 860px) {
   .workout-history-filters {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .workout-history-filters-heading {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink-muted);
   }
 
   .workout-history-filters-actions {

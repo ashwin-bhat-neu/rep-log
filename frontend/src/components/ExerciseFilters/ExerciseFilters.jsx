@@ -87,7 +87,7 @@ export default function ExerciseFilters({ initialFilters, onApply, onClear }) {
         </div>
       ))}
       <div className="exercise-filters-actions">
-        <button className="button button-primary" type="submit">
+        <button className="button" type="submit">
           Apply
         </button>
         <button className="button" type="button" onClick={onClear}>
