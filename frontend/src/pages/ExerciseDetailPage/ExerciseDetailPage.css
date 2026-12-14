@@ -7,6 +7,7 @@
 .exercise-detail-page-back {
   display: inline-block;
   margin-bottom: 20px;
+  color: var(--color-tag-ink);
   text-decoration: none;
 }
 
