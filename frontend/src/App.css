@@ -18,8 +18,11 @@
   --color-danger-surface: #fde8e8;
   --radius-card: 10px;
   --radius-control: 7px;
+  /* Inter for body text; Barlow Condensed for headings and the logo, like gym signage. */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
 
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-background);
   line-height: 1.5;
@@ -34,6 +37,14 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
 }
 
 a {

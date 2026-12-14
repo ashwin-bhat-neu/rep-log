@@ -10,8 +10,10 @@
 
 .navigation-bar-brand {
   color: #ffffff;
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 26px;
+  letter-spacing: 0.02em;
   text-decoration: none;
 }
 
