@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import AuthenticationCard from "../../components/AuthenticationCard/AuthenticationCard.jsx";
 import FormField from "../../components/FormField/FormField.jsx";
+import PasswordField from "../../components/PasswordField/PasswordField.jsx";
 import { useAuthenticatedUser } from "../../context/useAuthenticatedUser.js";
 
 // Mirrors the server's rules so most mistakes are caught before submitting.
@@ -62,10 +63,9 @@ export default function RegisterPage() {
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
-      <FormField
+      <PasswordField
         label="Password"
         name="password"
-        type="password"
         autoComplete="new-password"
         hint={`At least ${MINIMUM_PASSWORD_LENGTH} characters`}
         required
@@ -74,10 +74,9 @@ export default function RegisterPage() {
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
-      <FormField
+      <PasswordField
         label="Confirm password"
         name="confirmedPassword"
-        type="password"
         autoComplete="new-password"
         required
         value={confirmedPassword}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import AuthenticationCard from "../../components/AuthenticationCard/AuthenticationCard.jsx";
 import FormField from "../../components/FormField/FormField.jsx";
+import PasswordField from "../../components/PasswordField/PasswordField.jsx";
 import { useAuthenticatedUser } from "../../context/useAuthenticatedUser.js";
 
 export default function LoginPage() {
@@ -53,10 +54,9 @@ export default function LoginPage() {
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
-      <FormField
+      <PasswordField
         label="Password"
         name="password"
-        type="password"
         autoComplete="current-password"
         required
         value={password}
