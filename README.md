@@ -145,9 +145,10 @@ assets/screenshots/      Screenshots of the deployed app
 
 ## Links
 
-- [**Presentation Video**](https://youtu.be/agnKJ68IlaA)
+- [**Final Project Video**](https://youtu.be/dKdvAiBGjIc)
 - [**Presentation Slides**](https://docs.google.com/presentation/d/1VALoSSIUHQrJxDtpWN180pDnn7iO70FJzWjoUeeDf2I/edit?usp=sharing)
-- [**Slides Walkthrough Video**](https://youtu.be/H8al0P3uhX8)
+- [**Usability Study Reports (both team members)**](https://docs.google.com/document/d/1j7-kr-DcBgHFzNscGf6ZJzBSB-rKb4vk-JXlCWLpt6o/edit?usp=sharing)
+- Project 3: [video](https://youtu.be/agnKJ68IlaA), [slides walkthrough](https://youtu.be/H8al0P3uhX8)
 
 ## License
 
